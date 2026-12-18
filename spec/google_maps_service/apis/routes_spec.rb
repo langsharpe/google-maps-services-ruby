@@ -13,7 +13,7 @@ describe GoogleMapsService::Apis::Routes do
       it "should call Google Maps Web Service" do
         origins = [{waypoint: {address: "South Brisbane, QLD, AU"}}]
         destinations = [{waypoint: {address: "Fitzroy, VIC, AU"}}, {waypoint: {address: "Richmond, VIC, AU"}}]
-        expected_body = MultiJson.dump({
+        expected_body = GoogleMapsService::Json.generate({
           origins: origins,
           destinations: destinations
         })
@@ -37,7 +37,7 @@ describe GoogleMapsService::Apis::Routes do
       it "should call Google Maps Web Service" do
         origin = {address: "South Brisbane, QLD, AU"}
         destination = {address: "Fitzroy, VIC, AU"}
-        expected_body = MultiJson.dump({
+        expected_body = GoogleMapsService::Json.generate({
           origin: origin,
           destination: destination
         })

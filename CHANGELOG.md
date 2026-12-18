@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+* Stop triggering multi_json 1.21 deprecation warnings by calling `MultiJSON.parse` and `MultiJSON.generate` when available. Older multi_json versions are still supported.
+
 ## 0.7.0 - 2025-02-23
 
 * Add Support for Routes API including compute_routes and compute_route_matrix

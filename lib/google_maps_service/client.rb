@@ -1,6 +1,6 @@
-require "multi_json"
 require "net/http"
 require "retriable"
+require "google_maps_service/json"
 require "google_maps_service/errors"
 require "google_maps_service/convert"
 require "google_maps_service/url"
@@ -173,7 +173,7 @@ module GoogleMapsService
           request["User-Agent"] = user_agent
           request["X-Goog-FieldMask"] = field_mask if field_mask
           request["Content-Type"] = "application/json"
-          request.body = MultiJson.dump(params)
+          request.body = GoogleMapsService::Json.generate(params)
           response = Net::HTTP.start(url.hostname, url.port, use_ssl: url.scheme == "https") do |http|
             http.request(request)
           end
@@ -244,7 +244,7 @@ module GoogleMapsService
     # @return [Hash] Response body as hash. The hash key will be symbolized.
     def decode_response_body(response)
       check_response_status_code(response)
-      body = MultiJson.load(response.body, symbolize_keys: true)
+      body = GoogleMapsService::Json.parse(response.body)
       check_body_error(response, body)
       body
     end
