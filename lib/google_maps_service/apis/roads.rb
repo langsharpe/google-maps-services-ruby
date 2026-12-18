@@ -1,4 +1,4 @@
-require "multi_json"
+require "google_maps_service/json"
 
 module GoogleMapsService::Apis
   # Performs requests to the Google Maps Roads API.
@@ -141,7 +141,7 @@ module GoogleMapsService::Apis
     # Extracts a result from a Roads API HTTP response.
     def extract_roads_body(response)
       begin
-        body = MultiJson.load(response.body, symbolize_keys: true)
+        body = GoogleMapsService::Json.parse(response.body)
       rescue
         unless response.code == "200"
           check_response_status_code(response)

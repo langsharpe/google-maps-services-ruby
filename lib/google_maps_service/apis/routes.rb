@@ -191,7 +191,7 @@ module GoogleMapsService::Apis
     # Extracts a result from a Routes API HTTP response.
     def extract_routes_body(response)
       begin
-        body = MultiJson.load(response.body, symbolize_keys: true)
+        body = GoogleMapsService::Json.parse(response.body)
       rescue
         raise GoogleMapsService::Error::ApiError.new(response), "Received a malformed response."
       end
